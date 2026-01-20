@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save the Date - Payal & Vashu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fdfcfb 0%, #f5f3f0 100%);
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #ffffff 0%, #fefdfb 50%, #faf8f5 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .confetti span {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(135deg, #d4af37 0%, #f4e4bc 50%, #d4af37 100%);
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .confetti span:nth-child(odd) {
+            width: 6px;
+            height: 6px;
+            background: linear-gradient(135deg, #c9a227 0%, #e8d5a3 100%);
+        }
+
+        .confetti span:nth-child(3n) {
+            width: 4px;
+            height: 4px;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(180deg); }
+        }
+
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #2c2c2c;
+            text-align: center;
+            margin-bottom: 40px;
+            z-index: 10;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .heart-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .heart-glitter {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .heart-glitter span {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: radial-gradient(circle, #d4af37 0%, #f4e4bc 50%, #d4af37 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 3px rgba(212, 175, 55, 0.5);
+        }
+
+        .inner-text {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 5;
+        }
+
+        .inner-text .save-date {
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            color: #d4af37;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* Scratch Card Styles */
+        .scratch-container {
+            position: relative;
+            width: 200px;
+            height: 80px;
+            margin-top: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            z-index: 20;
+        }
+
+        .scratch-content {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fff9e6 0%, #fff 100%);
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+        }
+
+        .scratch-content .date-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: #d4af37;
+        }
+
+        .scratch-content .date-details {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .scratch-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            border-radius: 10px;
+        }
+
+        .scratch-hint {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 10px;
+            letter-spacing: 1px;
+            z-index: 10;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            letter-spacing: 8px;
+            color: #2c2c2c;
+            text-transform: uppercase;
+            margin-top: 40px;
+            z-index: 10;
+            font-weight: 300;
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2.8rem;
+            }
+            .heart-container {
+                width: 240px;
+                height: 240px;
+            }
+            .names {
+                font-size: 1.4rem;
+                letter-spacing: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="confetti" id="confetti"></div>
+
+        <h1 class="title">Save the Date</h1>
+
+        <div class="heart-container">
+            <div class="heart-glitter" id="heartGlitter"></div>
+            <div class="inner-text">
+                <div class="save-date">SAVE THE DATE</div>
+            </div>
+        </div>
+
+        <div class="scratch-container" id="scratchContainer">
+            <div class="scratch-content">
+                <div class="date-text">February 6, 2026</div>
+                <div class="date-details">FRIDAY</div>
+            </div>
+            <canvas class="scratch-overlay" id="scratchCanvas"></canvas>
+        </div>
+        <p class="scratch-hint">✨ Scratch to reveal the date ✨</p>
+
+        <h2 class="names">Payal & Vashu</h2>
+    </div>
+
+    <script>
+        // Generate random confetti
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confetti');
+            const confettiCount = 60;
+
+            for (let i = 0; i < confettiCount; i++) {
+                const span = document.createElement('span');
+                span.style.left = Math.random() * 100 + '%';
+                span.style.top = Math.random() * 100 + '%';
+                span.style.animationDelay = Math.random() * 6 + 's';
+                span.style.animationDuration = (4 + Math.random() * 4) + 's';
+                confettiContainer.appendChild(span);
+            }
+        }
+
+        // Generate heart outline with glitter dots
+        function createHeartGlitter() {
+            const glitterContainer = document.getElementById('heartGlitter');
+            const points = 80;
+
+            for (let i = 0; i < points; i++) {
+                const t = (i / points) * Math.PI * 2;
+                // Heart parametric equations
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+
+                const span = document.createElement('span');
+                const offsetX = (Math.random() - 0.5) * 8;
+                const offsetY = (Math.random() - 0.5) * 8;
+
+                span.style.left = (50 + x * 3.5 + offsetX) + '%';
+                span.style.top = (45 + y * 3.5 + offsetY) + '%';
+                span.style.width = (3 + Math.random() * 4) + 'px';
+                span.style.height = span.style.width;
+                span.style.opacity = 0.5 + Math.random() * 0.5;
+
+                glitterContainer.appendChild(span);
+            }
+        }
+
+        // Scratch card functionality
+        function initScratchCard() {
+            const canvas = document.getElementById('scratchCanvas');
+            const container = document.getElementById('scratchContainer');
+            const ctx = canvas.getContext('2d');
+
+            // Set canvas size
+            canvas.width = container.offsetWidth;
+            canvas.height = container.offsetHeight;
+
+            // Create gold gradient overlay
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#d4af37');
+            gradient.addColorStop(0.3, '#f4e4bc');
+            gradient.addColorStop(0.5, '#d4af37');
+            gradient.addColorStop(0.7, '#c9a227');
+            gradient.addColorStop(1, '#d4af37');
+
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Add some texture/sparkle effect
+            for (let i = 0; i < 100; i++) {
+                ctx.beginPath();
+                ctx.arc(
+                    Math.random() * canvas.width,
+                    Math.random() * canvas.height,
+                    Math.random() * 2,
+                    0,
+                    Math.PI * 2
+                );
+                ctx.fillStyle = `rgba(255, 255, 255, ${0.3 + Math.random() * 0.4})`;
+                ctx.fill();
+            }
+
+            // Add text hint on the scratch surface
+            ctx.font = '12px Cormorant Garamond';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.textAlign = 'center';
+            ctx.fillText('Scratch here!', canvas.width / 2, canvas.height / 2 + 4);
+
+            let isDrawing = false;
+            let lastX = 0;
+            let lastY = 0;
+
+            function scratch(x, y) {
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, 20, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Also draw a line for smooth scratching
+                if (lastX && lastY) {
+                    ctx.lineWidth = 40;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(lastX, lastY);
+                    ctx.lineTo(x, y);
+                    ctx.stroke();
+                }
+
+                lastX = x;
+                lastY = y;
+
+                // Check if mostly scratched
+                checkScratchProgress();
+            }
+
+            function checkScratchProgress() {
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const pixels = imageData.data;
+                let transparentPixels = 0;
+
+                for (let i = 3; i < pixels.length; i += 4) {
+                    if (pixels[i] < 128) {
+                        transparentPixels++;
+                    }
+                }
+
+                const percentScratched = (transparentPixels / (pixels.length / 4)) * 100;
+
+                if (percentScratched > 50) {
+                    // Fade out the canvas
+                    canvas.style.transition = 'opacity 0.5s ease';
+                    canvas.style.opacity = '0';
+                    document.querySelector('.scratch-hint').style.opacity = '0';
+                }
+            }
+
+            function getPosition(e) {
+                const rect = canvas.getBoundingClientRect();
+                const x = (e.clientX || e.touches[0].clientX) - rect.left;
+                const y = (e.clientY || e.touches[0].clientY) - rect.top;
+                return { x, y };
+            }
+
+            // Mouse events
+            canvas.addEventListener('mousedown', (e) => {
+                isDrawing = true;
+                const pos = getPosition(e);
+                lastX = pos.x;
+                lastY = pos.y;
+                scratch(pos.x, pos.y);
+            });
+
+            canvas.addEventListener('mousemove', (e) => {
+                if (!isDrawing) return;
+                const pos = getPosition(e);
+                scratch(pos.x, pos.y);
+            });
+
+            canvas.addEventListener('mouseup', () => {
+                isDrawing = false;
+                lastX = 0;
+                lastY = 0;
+            });
+
+            canvas.addEventListener('mouseleave', () => {
+                isDrawing = false;
+                lastX = 0;
+                lastY = 0;
+            });
+
+            // Touch events
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                isDrawing = true;
+                const pos = getPosition(e);
+                lastX = pos.x;
+                lastY = pos.y;
+                scratch(pos.x, pos.y);
+            });
+
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                if (!isDrawing) return;
+                const pos = getPosition(e);
+                scratch(pos.x, pos.y);
+            });
+
+            canvas.addEventListener('touchend', () => {
+                isDrawing = false;
+                lastX = 0;
+                lastY = 0;
+            });
+        }
+
+        createConfetti();
+        createHeartGlitter();
+        initScratchCard();
+    </script>
+</body>
+</html>
